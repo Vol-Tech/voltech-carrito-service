@@ -1,7 +1,7 @@
 package cl.voltech.carrito.model;
 
+import java.math.BigDecimal;
 import org.hibernate.annotations.Immutable;
-
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.Id;
@@ -12,23 +12,24 @@ import lombok.NoArgsConstructor;
 @Getter
 @NoArgsConstructor
 @Entity
-@Immutable
+@Immutable  // esto hace que solo se lea esta entidad
 @Table(name = "productos")
 public class Producto {
 
-  @Id
-  @Column(name = "id")
-  private int id;
+    @Id
+    @Column(name = "id")
+    private Integer id;
 
-  @Column(name = "nombre")
-  private String nombre;
+    @Column(name = "nombre", length = 150, nullable = false)
+    private String nombre;
 
-  @Column(name = "precio")
-  private int precio;
+    @Column(name = "precio", precision = 10, scale = 0, nullable = false)
+    private BigDecimal precio;
 
-  @Column(name = "stock")
-  private int stock;
+    @Column(name = "stock", nullable = false)
+    private Integer stock;
 
-  @Column(name = "imagen_url")
-  private String imagenUrl;
+    @Column(name = "imagen_url", length = 255)
+    private String imagenUrl;
 }
+

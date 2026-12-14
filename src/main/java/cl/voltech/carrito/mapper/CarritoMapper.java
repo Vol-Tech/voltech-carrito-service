@@ -1,5 +1,7 @@
 package cl.voltech.carrito.mapper;
 
+import java.math.BigDecimal;
+
 import cl.voltech.carrito.dto.AgregarItemRequest;
 import cl.voltech.carrito.dto.CarritoItemResponse;
 import cl.voltech.carrito.model.CarritoItem;
@@ -26,6 +28,7 @@ public interface CarritoMapper {
         item.getPrecio(),
         item.getImagenUrl(),
         item.getCantidad(),
-        item.getPrecio() * item.getCantidad());
+        item.getPrecio().multiply(
+             BigDecimal.valueOf(item.getCantidad())));
   }
 }

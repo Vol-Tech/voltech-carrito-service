@@ -1,10 +1,13 @@
 package cl.voltech.carrito.dto;
 
+import java.math.BigDecimal;
 import java.util.List;
 
 public record CarritoResponse(
-    int usuarioId,
+    Integer usuarioId,
     List<CarritoItemResponse> items,
-    int total,
-    int cantidadTotal) {
+    BigDecimal total,
+    int cantidadTotal
+) {
+
 }
