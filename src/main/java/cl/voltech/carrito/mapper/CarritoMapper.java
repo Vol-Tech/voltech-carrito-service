@@ -11,7 +11,7 @@ public interface CarritoMapper {
 
   public static CarritoItem toModel(AgregarItemRequest request, Producto producto) {
     return new CarritoItem(
-        0,
+        null,
         request.usuarioId(),
         producto.getId(),
         producto.getNombre(),
